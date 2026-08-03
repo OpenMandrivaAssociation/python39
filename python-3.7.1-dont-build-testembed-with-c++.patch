@@ -1,12 +1,12 @@
-diff -up Python-3.7.1/Makefile.pre.in.omv~ Python-3.7.1/Makefile.pre.in
---- Python-3.7.1/Makefile.pre.in.omv~	2018-12-02 16:25:48.560103656 +0100
-+++ Python-3.7.1/Makefile.pre.in	2018-12-02 16:25:58.514114077 +0100
-@@ -767,7 +767,7 @@ Programs/python.o: $(srcdir)/Programs/py
- 	$(MAINCC) -c $(PY_CORE_CFLAGS) -o $@ $(srcdir)/Programs/python.c
+# Don't build testembed with C++
+--- a/Makefile.pre.in
++++ b/Makefile.pre.in
+@@ -1664,7 +1664,7 @@
+ 	$(RUNSHARED) ./$(BUILDPYTHON) $(srcdir)/Tools/build/generate_re_casefix.py $(srcdir)/Lib/re/_casefix.py
  
- Programs/_testembed.o: $(srcdir)/Programs/_testembed.c
--	$(MAINCC) -c $(PY_CORE_CFLAGS) -o $@ $(srcdir)/Programs/_testembed.c
-+	$(CC) -c $(PY_CORE_CFLAGS) -o $@ $(srcdir)/Programs/_testembed.c
+ Programs/_testembed: Programs/_testembed.o $(LINK_PYTHON_DEPS)
+-	$(LINKCC) $(PY_CORE_LDFLAGS) $(LINKFORSHARED) -o $@ Programs/_testembed.o $(LINK_PYTHON_OBJS) $(LIBS) $(MODLIBS) $(SYSLIBS)
++	$(CC) $(PY_CORE_LDFLAGS) $(LINKFORSHARED) -o $@ Programs/_testembed.o $(LINK_PYTHON_OBJS) $(LIBS) $(MODLIBS) $(SYSLIBS)
  
- Modules/_sre.o: $(srcdir)/Modules/_sre.c $(srcdir)/Modules/sre.h $(srcdir)/Modules/sre_constants.h $(srcdir)/Modules/sre_lib.h
- 
+ ############################################################################
+ # "Bootstrap Python" used to run Programs/_freeze_module.py

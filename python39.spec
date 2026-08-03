@@ -42,9 +42,9 @@
 
 Summary:	An interpreted, interactive object-oriented programming language
 Name:		python39
-Version:	3.9.19
+Version:	3.14.6
 %if "%{pre}" != ""
-Release:	0.%{pre}.1
+Release:	1.%{pre}.1
 %else
 Release:	2
 %endif
@@ -269,7 +269,7 @@ Libraries for use with the 32-bit python interpreter
 %endif
 
 %prep
-%autosetup -p1 -n Python-%{version}%{pre}
+%autosetup -p1 -n Python-3.14.6
 
 # docs
 mkdir html
@@ -286,12 +286,8 @@ you can :
 3) change %{_sysconfdir}/pythonrc.py
 EOF
 
-#   Remove embedded copy of libffi:
-for SUBDIR in darwin libffi_osx ; do
-  rm -r Modules/_ctypes/$SUBDIR || exit 1 ;
-done
-
-# Ensure that internal copies of expat, libffi and zlib are not used.
+# Ensure that internal copies of expat and zlib are not used
+# (bundled _ctypes/darwin and libffi_osx were removed upstream).
 rm -fr Modules/expat
 rm -fr Modules/zlib
 

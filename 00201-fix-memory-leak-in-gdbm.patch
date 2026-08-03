@@ -1,7 +1,8 @@
-diff -up Python-3.9.0/Modules/_gdbmmodule.c.17~ Python-3.9.0/Modules/_gdbmmodule.c
---- Python-3.9.0/Modules/_gdbmmodule.c.17~	2020-10-18 20:11:06.336018040 +0200
-+++ Python-3.9.0/Modules/_gdbmmodule.c	2020-10-18 20:11:45.349441470 +0200
-@@ -133,6 +133,7 @@ dbm_length(dbmobject *dp)
+diff --git a/Modules/_gdbmmodule.c b/Modules/_gdbmmodule.c
+index 83f588a..dadec62 100644
+--- a/Modules/_gdbmmodule.c
++++ b/Modules/_gdbmmodule.c
+@@ -183,6 +183,7 @@ gdbm_length_lock_held(PyObject *op)
              }
              okey=key;
          }

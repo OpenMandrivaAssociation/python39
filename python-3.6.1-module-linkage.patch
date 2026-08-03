@@ -1,21 +1,13 @@
-diff -up Python-3.8.0/setup.py.link~ Python-3.8.0/setup.py
---- Python-3.8.0/setup.py.link~	2019-10-14 15:34:47.000000000 +0200
-+++ Python-3.8.0/setup.py	2019-11-03 02:45:00.776977608 +0100
-@@ -745,7 +745,7 @@ class PyBuildExt(build_ext):
-                            libraries=['m']))
+# Link time module with libm (modules are not linked to libpython).
+# setup.py was removed in 3.12+; module linkage is configured in configure.ac.
+--- a/configure.ac
++++ b/configure.ac
+@@ -7916,7 +7916,7 @@
  
-         # time libraries: librt may be needed for clock_gettime()
--        time_libs = []
-+        time_libs = ['m']
-         lib = sysconfig.get_config_var('TIMEMODULE_LIB')
-         if lib:
-             time_libs.append(lib)
-@@ -2077,7 +2077,7 @@ class PyBuildExt(build_ext):
-         undef_macros = []
-         if '--with-system-libmpdec' in sysconfig.get_config_var("CONFIG_ARGS"):
-             include_dirs = []
--            libraries = [':libmpdec.so.2']
-+            libraries = [':libmpdec.so.2', 'm']
-             sources = ['_decimal/_decimal.c']
-             depends = ['_decimal/docstrings.h']
-         else:
+ dnl static modules in Modules/Setup.bootstrap
+ PY_STDLIB_MOD_SIMPLE([_io], [-I\$(srcdir)/Modules/_io], [])
+-PY_STDLIB_MOD_SIMPLE([time], [], [$TIMEMODULE_LIB])
++PY_STDLIB_MOD_SIMPLE([time], [], [$TIMEMODULE_LIB $LIBM])
+ 
+ dnl always enabled extension modules
+ PY_STDLIB_MOD_SIMPLE([array])
