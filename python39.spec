@@ -75,6 +75,7 @@ Patch179:	00179-dont-raise-error-on-gdb-corrupted-frames-in-backtrace.patch
 Patch184:	00201-fix-memory-leak-in-gdbm.patch
 # (tpg) ClearLinux patches
 Patch500:	0002-Skip-tests-TODO-fix-skips.patch
+Patch600:	python-3.14.6-openssl4.patch
 
 BuildRequires:	automake
 BuildRequires:	libtool-base
