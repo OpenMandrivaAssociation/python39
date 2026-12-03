@@ -117,6 +117,13 @@ Conflicts:	%{libname}-devel < 3.1.2-4
 Conflicts:	%{devname} < 3.2.2-3
 Conflicts:	python-pyxml
 %if %{with compat32}
+# clang -m32 takes CRT objects from the i686 cross sysroot.
+BuildRequires:	cross-i686-openmandriva-linux-gnu-clang
+BuildRequires:	cross-i686-openmandriva-linux-gnu-libc
+BuildRequires:	cross-i686-openmandriva-linux-gnu-binutils
+BuildRequires:	cross-i686-openmandriva-linux-gnu-gcc
+BuildRequires:	devel(libssl)
+BuildRequires:	devel(libcrypto)
 BuildRequires:	devel(libexpat)
 BuildRequires:	devel(libffi)
 BuildRequires:	devel(libz)
