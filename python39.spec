@@ -83,7 +83,6 @@ BuildRequires:	slibtool
 BuildRequires:	make
 BuildRequires:	autoconf
 BuildRequires:	autoconf-archive
-BuildRequires:	blt
 BuildRequires:	pkgconfig(bzip2)
 BuildRequires:	db-devel
 BuildRequires:	gdbm-devel
