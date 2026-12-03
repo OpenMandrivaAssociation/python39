@@ -303,10 +303,8 @@ rm -f Modules/Setup.local
 # combination at all
 sed -i -e 's,-std=c99,,' configure.ac
 
-%ifnarch %{ix86}
-# Workaround for https://bugs.llvm.org/show_bug.cgi?id=49327
-sed -i -e 's,-flto,-flto=thin,g' configure.ac
-%endif
+# CPython 3.14 takes --with-lto=thin below. Rewriting every -flto in
+# configure.ac would also rewrite -flto=thin and -flto=${Py_LTO_POLICY}.
 
 # (tpg) Determinism
 export PYTHONHASHSEED=0
@@ -359,7 +357,7 @@ cd build
 	--enable-shared \
 	--with-pymalloc \
 	--enable-ipv6=yes \
-	--with-lto=16 \
+	--with-lto=thin \
 	--with-computed-gotos=yes \
 	--with-ssl-default-suites=openssl \
 %if %{with valgrind}
