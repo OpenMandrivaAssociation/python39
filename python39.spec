@@ -334,6 +334,11 @@ cd build32
 	--enable-ipv6 \
 	--with-ssl-default-suites=openssl \
 	--with-computed-gotos
+# -m32 is applied to the compiler flags only. The architecture probe uses
+# the preprocessor, still sees x86_64, and enables a perf trampoline that
+# the 32-bit compile cannot build.
+sed -i 's/^#define PY_HAVE_PERF_TRAMPOLINE 1/#undef PY_HAVE_PERF_TRAMPOLINE/' pyconfig.h
+sed -i 's|Python/asm_trampoline.o||' Makefile
 unset CFLAGS CXXFLAGS CPPFLAGS RPM_OPT_FLAGS LDFLAGS RPM_LD_FLAGS
 make
 cd ..
