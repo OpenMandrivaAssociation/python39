@@ -424,17 +424,7 @@ EOF
 
 (cd %{buildroot}%{_libdir}; ln -sf $(ls libpython%{api}*.so.*) libpython%{api}.so)
 
-# install pynche
-cat << EOF > %{buildroot}%{_bindir}/pynche
-#!/bin/bash
-exec %{_libdir}/python%{dirver}/site-packages/pynche/pynche
-EOF
-rm -f Tools/pynche/*.pyw
-cp -r Tools/pynche %{buildroot}%{_libdir}/python%{dirver}/site-packages/
-
-chmod 755 %{buildroot}%{_bindir}/{idle3,pynche}
-
-ln -f Tools/pynche/README Tools/pynche/README.pynche
+chmod 755 %{buildroot}%{_bindir}/idle3
 
 %if %{with valgrind}
 install Misc/valgrind-python.supp -D %{buildroot}%{_libdir}/valgrind/valgrind-python3.supp
@@ -548,7 +538,6 @@ rm -f %{buildroot}%{_libdir}/libpython3.so
 
 %dir %{_libdir}/python*/config-*
 %{_libdir}/python*/config*/Makefile
-%exclude %{_libdir}/python*/site-packages/pynche
 %exclude %{_libdir}/python*/lib-dynload/_tkinter.*.so
 
 # HACK: build fails without this (TODO: investigate rpm)
@@ -647,12 +636,10 @@ rm -f %{buildroot}%{_libdir}/libpython3.so
 %exclude %{_libdir}/python%{dirver}/tkinter/test
 %{_libdir}/python%{dirver}/turtledemo
 %{_libdir}/python*/idlelib
-%{_libdir}/python*/site-packages/pynche
 %{_libdir}/python*/lib-dynload/_tkinter.*.so
 
 %files tkinter-apps
 %{_bindir}/idle3*
-%{_bindir}/pynche
 %{_datadir}/applications/mandriva-tkinter3.desktop
 
 %files test
