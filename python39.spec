@@ -540,6 +540,8 @@ rm -f %{buildroot}%{_libdir}/libpython3.so
 %dir %{_libdir}/python*
 %{_libdir}/python*/LICENSE.txt
 %{_libdir}/python%{dirver}/*.py
+%{_libdir}/python%{dirver}/_sysconfig_vars*.json
+%{_libdir}/python%{dirver}/build-details.json
 %{_libdir}/python%{dirver}/__pycache__
 %{_libdir}/python%{dirver}/asyncio
 %{_libdir}/python%{dirver}/collections
@@ -658,6 +660,8 @@ rm -f %{buildroot}%{_libdir}/libpython3.so
 %dir %{_prefix}/lib/python%{dirver}
 %{_prefix}/lib/python%{dirver}/LICENSE.txt
 %{_prefix}/lib/python%{dirver}/*.py
+%{_prefix}/lib/python%{dirver}/_sysconfig_vars*.json
+%{_prefix}/lib/python%{dirver}/build-details.json
 %{_prefix}/lib/python%{dirver}/__pycache__
 %{_prefix}/lib/python%{dirver}/asyncio
 %{_prefix}/lib/python%{dirver}/collections
