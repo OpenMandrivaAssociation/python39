@@ -545,7 +545,6 @@ rm -f %{buildroot}%{_libdir}/libpython3.so
 %{_libdir}/python%{dirver}/collections
 %{_libdir}/python%{dirver}/concurrent
 %{_libdir}/python%{dirver}/ctypes
-%exclude %{_libdir}/python%{dirver}/ctypes/test
 %{_libdir}/python%{dirver}/compression
 %{_libdir}/python%{dirver}/curses
 %{_libdir}/python%{dirver}/dbm
@@ -568,12 +567,10 @@ rm -f %{buildroot}%{_libdir}/libpython3.so
 %{_libdir}/python%{dirver}/re
 %{_libdir}/python%{dirver}/site-packages
 %{_libdir}/python%{dirver}/sqlite3
-%exclude %{_libdir}/python%{dirver}/sqlite3/test
 %{_libdir}/python%{dirver}/string
 %{_libdir}/python%{dirver}/sysconfig
 %{_libdir}/python%{dirver}/tomllib
 %{_libdir}/python%{dirver}/unittest
-%exclude %{_libdir}/python%{dirver}/unittest/test
 %{_libdir}/python%{dirver}/urllib
 %{_libdir}/python%{dirver}/venv
 %{_libdir}/python%{dirver}/wsgiref*
@@ -631,7 +628,6 @@ rm -f %{buildroot}%{_libdir}/libpython3.so
 
 %files tkinter
 %{_libdir}/python*/tkinter/
-%exclude %{_libdir}/python%{dirver}/tkinter/test
 %{_libdir}/python%{dirver}/turtledemo
 %{_libdir}/python*/idlelib
 %{_libdir}/python*/lib-dynload/_tkinter.*.so
@@ -643,14 +639,10 @@ rm -f %{buildroot}%{_libdir}/libpython3.so
 %files test
 %{_libdir}/python*/test/
 %{_libdir}/python%{dirver}/__phello__
-%{_libdir}/python%{dirver}/ctypes/test
-%{_libdir}/python%{dirver}/sqlite3/test
 %{_libdir}/python%{dirver}/lib-dynload/_ctypes_test.*.so
 %{_libdir}/python%{dirver}/lib-dynload/_testbuffer.*.so
 %{_libdir}/python%{dirver}/lib-dynload/_testcapi.*.so
 %{_libdir}/python%{dirver}/lib-dynload/_testimportmultiple.*.so
-%{_libdir}/python%{dirver}/tkinter/test
-%{_libdir}/python%{dirver}/unittest/test
 
 %if %{with compat32}
 %files -n %{lib32name}
