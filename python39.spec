@@ -507,10 +507,6 @@ mkdir -p %{buildroot}%{_sysconfdir}/rpm/macros.d
 install -m644 %{SOURCE2} %{buildroot}%{_sysconfdir}/rpm/macros.d/
 install -m644 %{SOURCE3} %{buildroot}/%{_sysconfdir}/rpm/macros.d/
 
-# Install pathfix.py to bindir
-# See https://github.com/fedora-python/python-rpm-porting/issues/24
-cp -p Tools/scripts/pathfix.py %{buildroot}%{_bindir}/
-
 # Fix permissions on docs
 find html -type d |xargs chmod 0755
 find html -type f |xargs chmod 0644
@@ -518,7 +514,7 @@ find html -type f |xargs chmod 0644
 # remove  stuff provided by system python 3
 rm -f %{buildroot}%{_bindir}/{2to3,pydoc3,python3,pyvenv,pip3,python3-config}
 rm -f %{buildroot}%{_libdir}/pkgconfig/python3.pc %{buildroot}%{_libdir}/pkgconfig/python3-embed.pc
-rm -f %{buildroot}%{_mandir}/man1/python3.1*
+rm -f %{buildroot}%{_mandir}/man1/python3.1
 rm -f %{buildroot}%{_libdir}/libpython3.so
 
 # Barf if an important module required by dnf didn't build
@@ -550,10 +546,9 @@ rm -f %{buildroot}%{_libdir}/libpython3.so
 %{_libdir}/python%{dirver}/concurrent
 %{_libdir}/python%{dirver}/ctypes
 %exclude %{_libdir}/python%{dirver}/ctypes/test
+%{_libdir}/python%{dirver}/compression
 %{_libdir}/python%{dirver}/curses
 %{_libdir}/python%{dirver}/dbm
-%{_libdir}/python%{dirver}/distutils
-%exclude %{_libdir}/python%{dirver}/distutils/tests
 %{_libdir}/python%{dirver}/email
 %{_libdir}/python%{dirver}/encodings
 %{_libdir}/python%{dirver}/ensurepip
@@ -566,14 +561,17 @@ rm -f %{buildroot}%{_libdir}/libpython3.so
 %exclude %{_libdir}/python%{dirver}/lib-dynload/_testbuffer.*.so
 %exclude %{_libdir}/python%{dirver}/lib-dynload/_testcapi.*.so
 %exclude %{_libdir}/python%{dirver}/lib-dynload/_testimportmultiple.*.so
-%{_libdir}/python%{dirver}/lib2to3
-%exclude %{_libdir}/python%{dirver}/lib2to3/tests
 %{_libdir}/python%{dirver}/logging
 %{_libdir}/python%{dirver}/multiprocessing
+%{_libdir}/python%{dirver}/pathlib
 %{_libdir}/python%{dirver}/pydoc_data
+%{_libdir}/python%{dirver}/re
 %{_libdir}/python%{dirver}/site-packages
 %{_libdir}/python%{dirver}/sqlite3
 %exclude %{_libdir}/python%{dirver}/sqlite3/test
+%{_libdir}/python%{dirver}/string
+%{_libdir}/python%{dirver}/sysconfig
+%{_libdir}/python%{dirver}/tomllib
 %{_libdir}/python%{dirver}/unittest
 %exclude %{_libdir}/python%{dirver}/unittest/test
 %{_libdir}/python%{dirver}/urllib
@@ -581,11 +579,11 @@ rm -f %{buildroot}%{_libdir}/libpython3.so
 %{_libdir}/python%{dirver}/wsgiref*
 %{_libdir}/python%{dirver}/xml
 %{_libdir}/python%{dirver}/xmlrpc
+%{_libdir}/python%{dirver}/zipfile
 %{_libdir}/python%{dirver}/zoneinfo
+%{_libdir}/python%{dirver}/_pyrepl
 %{_bindir}/pydoc3*
-%{_bindir}/pathfix.py
 %{_bindir}/python3*
-%{_bindir}/2to3-%{dirver}
 %exclude %{_bindir}/python*config
 %if %{with valgrind}
 %{_libdir}/valgrind/valgrind-python3.supp
@@ -644,14 +642,13 @@ rm -f %{buildroot}%{_libdir}/libpython3.so
 
 %files test
 %{_libdir}/python*/test/
+%{_libdir}/python%{dirver}/__phello__
 %{_libdir}/python%{dirver}/ctypes/test
-%{_libdir}/python%{dirver}/distutils/tests
 %{_libdir}/python%{dirver}/sqlite3/test
 %{_libdir}/python%{dirver}/lib-dynload/_ctypes_test.*.so
 %{_libdir}/python%{dirver}/lib-dynload/_testbuffer.*.so
 %{_libdir}/python%{dirver}/lib-dynload/_testcapi.*.so
 %{_libdir}/python%{dirver}/lib-dynload/_testimportmultiple.*.so
-%{_libdir}/python%{dirver}/lib2to3/tests
 %{_libdir}/python%{dirver}/tkinter/test
 %{_libdir}/python%{dirver}/unittest/test
 
@@ -674,9 +671,9 @@ rm -f %{buildroot}%{_libdir}/libpython3.so
 %{_prefix}/lib/python%{dirver}/collections
 %{_prefix}/lib/python%{dirver}/concurrent
 %{_prefix}/lib/python%{dirver}/ctypes
+%{_prefix}/lib/python%{dirver}/compression
 %{_prefix}/lib/python%{dirver}/curses
 %{_prefix}/lib/python%{dirver}/dbm
-%{_prefix}/lib/python%{dirver}/distutils
 %{_prefix}/lib/python%{dirver}/email
 %{_prefix}/lib/python%{dirver}/encodings
 %{_prefix}/lib/python%{dirver}/ensurepip
@@ -685,13 +682,17 @@ rm -f %{buildroot}%{_libdir}/libpython3.so
 %{_prefix}/lib/python%{dirver}/idlelib
 %{_prefix}/lib/python%{dirver}/importlib
 %{_prefix}/lib/python%{dirver}/json
-%{_prefix}/lib/python%{dirver}/lib2to3
 %{_prefix}/lib/python%{dirver}/logging
 %{_prefix}/lib/python%{dirver}/multiprocessing
+%{_prefix}/lib/python%{dirver}/pathlib
 %{_prefix}/lib/python%{dirver}/pydoc_data
+%{_prefix}/lib/python%{dirver}/re
 %{_prefix}/lib/python%{dirver}/sqlite3
+%{_prefix}/lib/python%{dirver}/string
+%{_prefix}/lib/python%{dirver}/sysconfig
 %{_prefix}/lib/python%{dirver}/test
 %{_prefix}/lib/python%{dirver}/tkinter
+%{_prefix}/lib/python%{dirver}/tomllib
 %{_prefix}/lib/python%{dirver}/turtledemo
 %{_prefix}/lib/python%{dirver}/unittest
 %{_prefix}/lib/python%{dirver}/urllib
@@ -699,7 +700,10 @@ rm -f %{buildroot}%{_libdir}/libpython3.so
 %{_prefix}/lib/python%{dirver}/wsgiref
 %{_prefix}/lib/python%{dirver}/xml
 %{_prefix}/lib/python%{dirver}/xmlrpc
+%{_prefix}/lib/python%{dirver}/zipfile
 %{_prefix}/lib/python%{dirver}/zoneinfo
+%{_prefix}/lib/python%{dirver}/_pyrepl
+%{_prefix}/lib/python%{dirver}/__phello__
 %{_prefix}/lib/python%{dirver}/config-*
 %dir %{_prefix}/lib/python%{dirver}/site-packages
 %{_prefix}/lib/python%{dirver}/site-packages/README.txt
