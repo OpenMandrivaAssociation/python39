@@ -174,7 +174,6 @@ Summary:	The libraries and header files needed for Python development
 Group:		Development/Python
 Requires:	%{name} = %{EVRD}
 Requires:	%{libname} = %{EVRD}
-Requires:	python-pkg-resources
 Provides:	%{name}-devel = %{EVRD}
 Provides:	%{name}3-devel = %{EVRD}
 Provides:	pkgconfig(python) = 3
