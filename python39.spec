@@ -432,7 +432,8 @@ EOF
 chmod 755 %{buildroot}%{_bindir}/idle3
 
 %if %{with valgrind}
-install Misc/valgrind-python.supp -D %{buildroot}%{_libdir}/valgrind/valgrind-python3.supp
+# The unversioned suppression file belongs to the current python package.
+install Misc/valgrind-python.supp -D %{buildroot}%{_libdir}/valgrind/valgrind-python%{dirver}.supp
 %endif
 
 mkdir -p %{buildroot}%{_datadir}/applications
@@ -590,7 +591,7 @@ rm -f %{buildroot}%{_libdir}/libpython3.so
 %{_bindir}/python3*
 %exclude %{_bindir}/python*config
 %if %{with valgrind}
-%{_libdir}/valgrind/valgrind-python3.supp
+%{_libdir}/valgrind/valgrind-python%{dirver}.supp
 %endif
 # pip bits
 %if %{with pip}
