@@ -324,6 +324,12 @@ export CONFIGURE_TOP="$(pwd)"
 %if %{with compat32}
 mkdir build32
 cd build32
+# Cooker has no 32-bit Tcl. The system headers still satisfy the probe,
+# and the shared module then links without libtcl.
+mkdir -p notk
+printf '%s\n' '#error cooker has no 32-bit Tcl' > notk/tcl.h
+printf '%s\n' '#error cooker has no 32-bit Tk' > notk/tk.h
+export CPPFLAGS="-I$PWD/notk${CPPFLAGS:+ $CPPFLAGS}"
 %configure32 \
 	--without-ensurepip \
 	--with-system-expat \
